@@ -1,0 +1,32 @@
+const int moisturePin = 34;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  analogReadResolution(12);
+  analogSetPinAttenuation(moisturePin, ADC_11db);
+
+  Serial.println("Capacitive Soil Sensor Test");
+}
+
+void loop() {
+  long total = 0;
+
+  for (int i = 0; i < 10; i++) {
+    total += analogRead(moisturePin);
+    delay(10);
+  }
+
+  int raw = total / 10;
+  int voltage = analogReadMilliVolts(moisturePin);
+
+  Serial.print("Raw: ");
+  Serial.print(raw);
+
+  Serial.print(" | Voltage: ");
+  Serial.print(voltage);
+  Serial.println(" mV");
+
+  delay(100);
+}
